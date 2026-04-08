@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Meme Vault — Add Meme{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6 mx-auto">
+    <h2 class="mb-4">Add a New Meme</h2>
+    <form method="POST" enctype="multipart/form-data" novalidate>
+
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          name="title"
+          placeholder="e.g. Monday morning mood"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label fw-semibold">Image <span class="text-danger">*</span></label>
+        <input
+          type="file"
+          class="form-control"
+          id="image"
+          name="image"
+          accept=".png,.jpg,.jpeg,.gif,.webp"
+          required
+        >
+        <div class="form-text">Accepted formats: PNG, JPG, JPEG, GIF, WEBP. Max 16 MB.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="tags" class="form-label fw-semibold">Tags</label>
+        <input
+          type="text"
+          class="form-control"
+          id="tags"
+          name="tags"
+          placeholder="e.g. funny, cats, monday"
+        >
+        <div class="form-text">Comma-separated. Leave blank if none.</div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-warning fw-bold">Upload Meme</button>
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}
